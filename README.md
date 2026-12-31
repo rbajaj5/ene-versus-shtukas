@@ -1,31 +1,41 @@
 # Eñe versus shtukas
 
-**Can you throw away most of a calculation and still answer the question?**
+**I shuffle nine cards numbered 0 through 8 and draw five. What’s the chance that all five are even?**
 
-Pick a row at random from [3,024 rational Collatz cycles](system/cases.csv). Each cycle gives a fraction. We’ve already canceled a common factor. **Will another 5 cancel?**
+Out of 126 equally likely hands, only **0, 2, 4, 6, 8** wins. Your chance is 1 in 126.
 
-Only 24 rows say yes. That gives you a 1 in 126 chance.
+Now a machine looks at the cards. It lights up for hands with **zero or four odd cards** and stays dark for every other hand.
 
-## Try it with two rows
+**The light comes on. Is it now a 50–50 bet?**
 
-Each row uses five short strings of zeros and ones. We turn each string into a function. We build a **shtuka** that marks where that function gives zero. The marked point is called a *leg*.
+<details>
+<summary>Count the hands that can turn the light on</summary>
 
-Now try a shortcut. At each of three points, multiply the five readings together and keep the remainder after dividing by 5. This is the simplest case of the **eñe product**.
+| What I drew | How many hands? |
+| --- | ---: |
+| All five even cards | 1 |
+| All four odd cards and one of the five evens | 5 |
 
-| Row | Three readings | Another 5 cancels? |
-| --- | --- | --- |
-| 0-2-4-6-8 | 3, 4, 2 | Yes |
-| 0-1-3-5-7 | 3, 4, 2 | No |
+There are two possible explanations, but six equally likely hands. The chance of all evens is **1 in 6**.
 
-Same readings. Opposite answers. Of the 144 rows with those readings, only 24 say yes. The probability has risen to **1 in 6**.
+</details>
 
-What if you also keep the slope of the product at one point? That one extra number gets **all 3,024 cases right**.
+<a id="try-it-with-two-rows"></a>
 
-**[Build both algorithms in Python](system/DYNAMICS.md)** · Start with one bit and see why the slope works.
+## What does this have to do with eñe and shtukas?
+
+The game comes from a [rational Collatz calculation](COLLATZ.md). Each card names a string of bits. Arrange the five strings in a circle and you get a fraction. Every arrangement of the winning hand lets us cancel an extra factor of five.
+
+- We turn each string into a function. The **shtuka** we build marks where it hits zero. That mark tells us whether the card is odd or even.
+- **The eñe product** multiplies the five readings at each of three points. We keep the remainders after division by five. When they’re **3, 4, 2**, the light comes on. Two very different hands can give those same readings.
+
+One more clue settles the bet. Keep the slope of the product at 3. A zero slope means all five cards are even.
+
+**[Build the machine in Python](system/DYNAMICS.md)** · See which clues change the odds and check all 3,024 circular arrangements.
 
 ## Try it as a language problem
 
-Two 25-bit strings have identical counts of every substring up to length 11. Their fractions still cancel differently. What would a language model need to keep track of?
+Two 25-bit strings have identical counts of every substring up to length 11. Their fractions simplify differently. What would a language model need to remember?
 
 - [Try the two strings and explore the NLP dataset](system/QUESTIONS.md)
 - [Ask a model to find the missing leg](system/README.md)
