@@ -1,10 +1,47 @@
-# Will another five cancel?
+# Which clue changes your answer?
 
-[Home](../README.md) · [Dataset](cases.csv) · [Source code](dynamics.py) · [Ask a researcher](QUESTIONS.md)
+[The card game](../README.md) · [Run the example](clues.py) · [Data](cases.csv) · [Check the arithmetic](dynamics.py)
 
-Imagine a program that takes five little strings and returns a huge fraction. Your job is to predict whether you can cancel one more factor of five. How much of the calculation can you skip?
+A blurry page tells you the printer has power. If no page comes out, the power could be off, the printer could be out of paper, or the network could be down.
 
-Run the Python snippets in order. We'll build two ways of looking at the same strings. One keeps track of **where** something happens. The other multiplies **what we see** at a point. Then we'll give the second method one more number.
+[Figaro’s printer example](https://github.com/charles-river-analytics/figaro/blob/14f48d148f715017211822e31b7ea3291733fefe/Figaro/src/test/scala/com/cra/figaro/test/book/chap05/PrinterProblem.scala#L78-L99) asks about the power, observes the result and asks again. We'll do the same thing with a fraction. **Can we cancel another five?** The program below counts all possibilities exactly in Python. No Scala setup is needed.
+
+<a id="will-another-five-cancel"></a>
+
+## Play one round
+
+Draw five cards without replacement from 0 through 8. Keep them hidden. The machine will show you the product of five functions at three points. For now, just watch how many hands survive each clue.
+
+Run `python3 system/clues.py` from the repository root. Each row below adds one observation about the **same hand**.
+
+| What you know so far | Possible hands | Chance of another five |
+| --- | ---: | ---: |
+| Nothing yet | 126 | 1 in 126 |
+| The product at 1 is 3 | 66 | 1 in 66 |
+| The product at 3 is 4 | 6 | 1 in 6 |
+| The product at 4 is 2 | 6 | 1 in 6 |
+
+**Why didn’t the last clue help?** Every hand still in play already predicts 2 at the last point. We can learn more by changing what we measure.
+
+<details>
+<summary>See all six hands</summary>
+
+| Cards | Slope at 3 | Another five? |
+| --- | ---: | --- |
+| 0, 2, 4, 6, 8 | 0 | Yes |
+| 0, 1, 3, 5, 7 | 4 | No |
+| 1, 2, 3, 5, 7 | 4 | No |
+| 1, 3, 4, 5, 7 | 4 | No |
+| 1, 3, 5, 6, 7 | 4 | No |
+| 1, 3, 5, 7, 8 | 4 | No |
+
+A hand can go around a circle in 24 ways. All 24 orders agree on these clues and on whether another five cancels. So the six hands stand for 144 rows in the file.
+
+</details>
+
+## Build the machine
+
+Run the snippets in order from the repository root with Python 3.10 or later. First turn each card into a function. Then multiply the readings. Finally, track one extra number as you multiply.
 
 ## 1. Turn a string into a function
 
@@ -29,7 +66,7 @@ Both strings have one 0 and one 1. Changing the order changes the output. This i
 
 ## 2. Build a shtuka for each string
 
-Make nine strings. Each has eight ones and a single zero. Name each string by the position of its zero, starting at 0.
+The number on a card tells you where to put the only zero in a nine-bit string. Count positions from 0. Card 0 starts with a zero. Card 1 starts with a one followed by a zero.
 
 ```python
 words = ["1" * i + "0" + "1" * (8 - i) for i in range(9)]
@@ -44,7 +81,7 @@ Each string gives a straight line. We mark where the line vanishes. The other ma
 | Even | `011111111` | 3z | 0 |
 | Odd | `101111111` | 3(z − 2) | 2 |
 
-There are five strings of the first kind and four of the second. Choose five different strings and put them around a circle. Rotating the circle gives the same row. This leaves 9 × 8 × 7 × 6 × 5 ÷ 5 = **3,024 rows**.
+The [Collatz construction](../COLLATZ.md#one-calculation) reads the cards around a circle. Fix the smallest card at the top to avoid counting rotations twice. The remaining four cards can sit in 4 × 3 × 2 × 1 = 24 orders. That’s how 126 hands produce **3,024 rows**.
 
 <details>
 <summary>What makes this an actual rank-one shtuka?</summary>
@@ -81,7 +118,11 @@ second = (0, 1, 3, 5, 7)
 assert readings(first) == readings(second) == (3, 4, 2)
 ```
 
-**Why the tie?** The second row swaps four copies of one line for four copies of the other. Every nonzero number modulo 5 gives 1 when raised to the fourth power. All four replacements disappear from the readings.
+**Try just the point 3.** Even cards give 4 there. Odd cards give 3. The first hand gives 4 × 4 × 4 × 4 × 4. The second gives 4 × 3 × 3 × 3 × 3. Both leave remainder 4.
+
+Now replace one even card at a time. The reading goes **4 → 3 → 1 → 2 → 4**. That last 4 is the reason for the light in the card game. We can tell that the hand has zero or four odd cards, but which is it?
+
+The tie persists at the other points because every nonzero number modulo 5 has fourth power 1.
 
 The first row cancels an extra five. The second doesn't. No method given only the three aggregate readings can always decide. Keeping the five individual readings at 3 would already distinguish the two rows.
 
@@ -90,18 +131,20 @@ The first row cancels an extra five. The second doesn't. No method given only th
 Call the product of the five lines Λ. At 3, store its value and its formal derivative. You can update both in one pass. Use the product rule each time you bring in a line. Every line here has slope 3.
 
 ```python
-def extra_five(row):
+def slope_at_three(row):
     value, slope = 1, 0
     for i in row:
         t = run(words[i], 3)
         slope, value = (slope * t + value * 3) % 5, value * t % 5
-    return slope == 0
+    return slope
 
-assert extra_five(first)
-assert not extra_five(second)
+assert slope_at_three(first) == 0
+assert slope_at_three(second) == 4
 ```
 
-A formal derivative uses the coefficients of the polynomial. It is **not recoverable** from these three readings. The calculation keeps extra information as it goes.
+The product is a polynomial. Its formal slope comes from the multiplication steps. Once we discard those steps and keep just the three readings, we can no longer recover the slope.
+
+The dataset records **slope divided by value**. For the second hand, 4 divided by 4 gives 1. Both versions agree on whether the slope is zero.
 
 <details>
 <summary>Why the slope predicts a cancellation</summary>
@@ -152,7 +195,19 @@ The [checker](dynamics.py) constructs every 165-bit word and computes its intege
 | 3 | 960 | 2, 2, 4 | 2 | No |
 | 4 | 120 | 3, 4, 2 | 1 | No |
 
-For a uniformly chosen row, observing **3, 4, 2** changes the probability from 24/3,024 to 24/144. Checking the slope settles each remaining case. Counting the legs at 2 is an equally exact shortcut. The derivative lets us recover the answer while multiplying.
+## Try changing the clue
+
+Does seeing **only** the reading at 3 give you as much information as seeing all three in this round? Keep the question fixed and change what you observe.
+
+```python
+from system.clues import load_cycles, chance, observe, another_five
+
+rows = load_cycles()
+matches = observe(rows, lambda row: int(row["value_3"]), 4)
+print(len(matches), chance(matches, another_five))
+```
+
+You get `144 1/6`. In this round, asking for the reading at 3 first saves two questions. The answer key comes from the full fractions. We never use it to filter the rows.
 
 **What carries over?** The [supercongruence project’s weighted word counts](../related-results/A331562UniformRationalDiagonal.md) let us count paths by their final state. The [rational cycle calculation](../COLLATZ.md#where-the-august-method-enters) uses residues as those states. The derivative identity above depends on this particular block construction. Extending it to other block sizes is a [question to investigate](QUESTIONS.md).
 

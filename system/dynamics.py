@@ -6,12 +6,14 @@ import io
 import json
 import sys
 from collections import Counter
+from fractions import Fraction
 from itertools import permutations
 from math import gcd, lcm
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+from system import clues
 from verification.ene import star
 from verification.related.verify_collatz_example import numerator, residue_counts
 
@@ -121,6 +123,36 @@ def check_language_pair():
     assert [numerator(s) * pow(2, -25, 25) % 25 for s in WORDS25] == [19, 20]
 
 
+def check_clues():
+    """Check the teaching example against all rows, including order multiplicity."""
+    rows = clues.load_cycles()
+    hands = Counter()
+    answer_by_hand = {}
+    for row in rows:
+        hand = tuple(sorted(map(int, row["positions"].split("-"))))
+        hands[hand] += 1
+        result = tuple(row[k] for k in row if k != "positions")
+        assert answer_by_hand.setdefault(hand, result) == result
+        assert clues.another_five(row) == all(card % 2 == 0 for card in hand)
+    assert len(hands) == 126 and set(hands.values()) == {24}
+
+    def at(point):
+        return lambda row: int(row[f"value_{point}"])
+
+    assert clues.chance(rows, clues.another_five) == Fraction(1, 126)
+    single = clues.observe(rows, at(3), 4)
+    for point, value, remaining in [(1, 3, 66), (3, 4, 6), (4, 2, 6)]:
+        rows = clues.observe(rows, at(point), value)
+        assert len(rows) == 24 * remaining
+        assert clues.chance(rows, clues.another_five) == Fraction(1, remaining)
+    assert rows == single
+    assert Counter(map(clues.slope, rows)) == {0: 24, 4: 120}
+    for slope, answer in ((0, 1), (4, 0)):
+        subset = clues.observe(rows, clues.slope, slope)
+        assert clues.chance(subset, clues.another_five) == answer
+    print("126 hands with 24 orders each. All conditional probabilities checked.")
+
+
 def check_questions():
     records = [json.loads(line) for line in (HERE / "questions.jsonl").read_text(
         encoding="utf-8").splitlines()]
@@ -155,6 +187,7 @@ def main():
     print("First derivative test agrees with all 3,024 full gcd labels.")
     check_language_pair()
     print("Period 25 pair agrees through 11-grams. The two gcds are 1 and 5.")
+    check_clues()
     check_questions()
 
 

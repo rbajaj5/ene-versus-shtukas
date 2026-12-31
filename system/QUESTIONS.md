@@ -2,18 +2,18 @@
 
 [Home](../README.md) · [14 question pairs](questions.jsonl) · [3,024 labeled cases](cases.csv)
 
-Imagine you’re writing a program that reads a string of bits and predicts whether a fraction will lose a factor of five. You might start by counting short patterns. Here's a pair worth trying first.
+I flip a fair coin. Heads picks A, tails picks B. You can ask how often any short pattern occurs in the chosen string. How much can you learn about which string I picked?
 
 ```text
 A   0110110101101011011010110
 B   0110110101101101011010110
 ```
 
-Both strings have 15 ones. Count every two-bit pattern, then every three-bit pattern. They still tie. How far do you have to go?
+Both strings have 15 ones. Count every two-bit pattern, then every three-bit pattern. They still tie. How long a pattern would settle the question?
 
 ## Find the first difference
 
-Run these examples in order with Python 3.10 or later.
+Run the examples in order from the repository root with Python 3.10 or later.
 
 ```python
 from collections import Counter
@@ -29,7 +29,38 @@ print(next(k for k in range(1, 26) if patterns(a, k) != patterns(b, k)))
 
 The answer is **12**. For instance, `010110101101` occurs once in A and never in B. The [checker](dynamics.py) also counts patterns that wrap around the end of the string. The first difference still occurs at 12.
 
-## Read the bits in order
+## Ask the same question twice
+
+At the start, the chance of A is one half. I show you every count for patterns of length 11. Would you change your bet?
+
+```python
+from system.clues import chance, observe
+
+choices = [a, b]
+
+def is_a(word):
+    return word == a
+
+def counts(word):
+    return patterns(word, 11)
+
+tied = observe(choices, counts, counts(a))
+print(chance(tied, is_a))  # 1/2
+
+def has_pattern(word):
+    return "010110101101" in word
+
+identified = observe(tied, has_pattern, True)
+print(chance(identified, is_a))  # 1
+```
+
+Both strings pass the first test. A single yes to the longer pattern picks A. The [card game](DYNAMICS.md) works the same way. A clue helps when it rules out a possibility that matters to your question.
+
+<a id="read-the-bits-in-order"></a>
+
+## Why does the order matter?
+
+Suppose you care about a fraction built from the chosen string. Can those short patterns tell you whether a factor of five cancels?
 
 The [rational cycle formula](https://github.com/rbajaj5/supercongruences-in-rational-collatz-dynamics/blob/37af4a39bb56cbfa2c639b508a5c4a94b10baa78/cycle-counts/OneLaw.md#L26-L59) gives each string a fraction. For these words the denominator before cancellation is 2²⁵ − 3¹⁵. Build the numerator one bit at a time.
 

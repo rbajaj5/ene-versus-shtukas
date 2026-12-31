@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [MathOverflow discussions](../MATHOVERFLOW.md) · [Research map](MAP.md) · [Run the checks](#reproduce)
 
-Try these two prompts separately. They differ by one observation. A good answer should explain why that observation changes what we can infer.
+In [the card game](DYNAMICS.md), the third reading adds nothing. Here one extra reading settles the question. Give the two prompts to a model separately and ask it to explain the difference.
 
 ## One clue
 
@@ -52,6 +52,14 @@ assert [b for b, a, y in candidates if y == 1] == [2]
 ```
 
 </details>
+
+## What if the model gives a probability?
+
+The first clue leaves four possible legs. Are they equally likely? That depends on how the line was chosen.
+
+Suppose we pick uniformly from all 20 lines with nonzero slope modulo 5. Before seeing anything, the chance that the leg is at 2 is **1 in 5**. The first clue leaves four lines, one of which has its leg at 2. The chance becomes **1 in 4**. The next clue leaves just that line.
+
+The original prompts never specify a way to pick a line. A model can list the possibilities without inventing a probability for them.
 
 **How to assess an answer.** For the first prompt, ask for two examples with different legs that fit the clue. For the second, ask why only one leg works. A model that guesses 2 twice misses the first question. These are teaching examples. We have not measured model performance here.
 
@@ -121,6 +129,7 @@ This reads 1,610 for the normalized sequence and 1 for the swapped pair. The ful
 To check the [five-block experiment](DYNAMICS.md), the [period-25 pair](QUESTIONS.md) and the question file, run these commands from the repository root with Python 3.10 or later.
 
 ```sh
+python3 system/clues.py
 python3 system/dynamics.py
 python3 verification/related/verify_collatz_example.py
 ```
