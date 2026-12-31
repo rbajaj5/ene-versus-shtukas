@@ -10,6 +10,8 @@ For the example in [L14497, Section 5](https://github.com/plasma-ai/collatz/blob
 exactly **24 of 3,024** rotation classes cancel an extra factor of five.
 Here is how the word-counting method gives that number.
 
+Try the [five-block experiment](system/DYNAMICS.md) to see why the three eñe readings miss a cancellation that the slope detects.
+
 ## One calculation
 
 Take $(a,b,m,\ell)=(3,5,11,9)$ in Plasma AI’s construction.

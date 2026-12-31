@@ -1,6 +1,6 @@
 # Result index
 
-[Home](README.md) · [Browse by topic](related-results/README.md) · [Collatz application](COLLATZ.md) · [Proof status](README.md#status-language)
+[Home](README.md) · [Browse by topic](related-results/README.md) · [Collatz application](COLLATZ.md) · [Proof status](REFERENCE.md#status-language)
 
 Search by OEIS number or claim ID. Proof status here describes each
 local note. See [citations and later proofs](CITATIONS.md) for outside work,
@@ -56,6 +56,13 @@ proof.
 ## Eñe products and shtukas
 
 [Comparison guide](system/README.md) · [Research map](system/MAP.md) · [Primary sources](CITATIONS.md#eñe-products-and-shtukas) · [Run the comparison](verification/run_comparison.py)
+
+### Rational Collatz examples
+
+- [Five-block comparison](system/DYNAMICS.md) · For L14497 at (3, 5, 11, 9), the three aggregate values coincide on 24 positive and 120 negative classes. The logarithmic derivative at 3 recovers the numerator modulo 5 after removing the common divisor. Finite deduction and exhaustive [integer check](system/dynamics.py).
+- [Substring counts](system/QUESTIONS.md) · Two primitive period-25 words agree in all ordinary and cyclic substring histograms through length 11 and differ in denominator retention. A finite counterexample for these features. The questions are editorial examples with no model scores.
+
+### Further results
 
 These entries share the [exact checker](verification/verify_ene_shtukas.py) and [range statement](system/README.md#reproduce). “Draft” means a complete unchecked proof draft, with independent review and priority open. External definitions and preprint statements retain their own status. None of the arithmetic deductions assumes the existence claim in the ULAM paper.
 
