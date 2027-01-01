@@ -54,4 +54,4 @@ python3 system/blaschke-gravity/probes.py --self-test
 python3 system/blaschke-gravity/probes.py --prompts
 ```
 
-The [audit](AUDIT.md) separates exact arithmetic from numerical stress tests. The [seven prompt pairs](NLP.md) test whether changing a quantifier, a support assumption or a limit changes the answer. Score both members together. We report no model results.
+The [audit](AUDIT.md) separates exact arithmetic from numerical stress tests. The [seven prompt pairs](NLP.md) test whether changing a quantifier, a support assumption or a limit changes the answer. Score both members together. In a [blind pilot with three models](pilot/README.md), the models got 41 of 42 labels right. One correct label came with a false bound.

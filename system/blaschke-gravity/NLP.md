@@ -4,7 +4,7 @@
 
 A detector reads **5/8**. Someone says that some probability must sit at infinity. Would you give the same answer if 5/8 were the limit of the readings?
 
-This exercise changes one assumption at a time. Seven pairs test whether a reader can tell when the conclusion follows. Each pair has one yes and one no. The examples concern arbitrary probability laws on the compactified radius unless the question restricts the support. They make no claim about which laws arise from gravitational launches. No model has been evaluated here.
+This exercise changes one assumption at a time. Seven pairs test whether a reader can tell when the conclusion follows. Each pair has one yes and one no. The examples concern arbitrary probability laws on the compactified radius unless the question restricts the support. They make no claim about which laws arise from gravitational launches. The [January 1 pilot](pilot/README.md) records the answers of three models. Keep the results out of the evaluation context if you are running a new trial.
 
 ## Try it blind
 

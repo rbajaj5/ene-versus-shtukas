@@ -50,7 +50,7 @@ c8f4b8840877b03d98f628ea220a3a6353d11482e8d1a5e23f2f482af0d408e8
 | Numerical derivative | Direct product rule at 304 radii including zero and infinity, degrees 1 through 14, seed 2027. All 4,256 comparisons passed. Maximum absolute error about $7.39\times10^{-13}$. |
 | Numerical triangle | Three mass and scale choices at four degrees, 2,048 angular samples each. All 12 means agree with the arcsine integral to within $10^{-12}$. |
 | Numerical radial profile | Direct complex multiplication of 190 factors at 110 decimal digits of working precision. All 136 comparisons passed the §2 bound with $10^{-27}$ numerical slack. The law on $0,1/8,2,7,\infty$ has weights $(1,2,2,1,2)/8$. The midpoint pair 40 and 41 gives 0.250000000076 for a known atom of 1/4. |
-| NLP controls | Seven pairs with opposite labels, exact finite examples, scoring controls and rejection of malformed submissions. Synthetic predictions only. |
+| NLP controls | Seven pairs with opposite labels, exact finite examples, scoring controls and rejection of malformed submissions. These original controls use synthetic predictions. See the [separate model pilot](pilot/README.md) for observed answers. |
 
 ### A finite radius that looks like escape
 
