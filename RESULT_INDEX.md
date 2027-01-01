@@ -62,6 +62,18 @@ proof.
 - [Five-block comparison](system/DYNAMICS.md) · For L14497 at (3, 5, 11, 9), the three aggregate values coincide on 24 positive and 120 negative classes. The logarithmic derivative at 3 recovers the numerator modulo 5 after removing the common divisor. Finite deduction and exhaustive [integer check](system/dynamics.py).
 - [Substring counts](system/QUESTIONS.md) · Two primitive period-25 words agree in all ordinary and cyclic substring histograms through length 11 and differ in denominator retention. A finite counterexample for these features. The questions are editorial examples with no model scores.
 
+### Blaschke products and finite information
+
+[Overview](system/blaschke-gravity/README.md) · [Proof](system/blaschke-gravity/PROOF.md) · [Source audit](system/blaschke-gravity/AUDIT.md) · [Verifier and ranges](system/blaschke-gravity/AUDIT.md#reproduce-the-checks) · [NLP exercise](system/blaschke-gravity/NLP.md)
+
+Machine-audited drafts. These are structural follow-ons to the information-loss question. The phase derivative identity is standard. BG-GRAV is conditional on the cited preprint. No priority, peer review or prime-valuation claim. The seven prompt pairs have no model scores.
+
+- **BG-RAD** · For every probability law on the compactified radius, the radial mean of the fixed dyadic Blaschke product has cluster segment $H+e[-c,c]$, where $e$ is the mass at infinity and $c>0$ is explicit. [§§1–2](system/blaschke-gravity/PROOF.md#2-the-exact-cluster-segment)
+- **BG-KERNEL** · The degree-normalized phase measures tend weakly to the point at angle zero. For every radius law the peak-normalized derivative means decrease to $e$. [§3](system/blaschke-gravity/PROOF.md#3-two-normalizations-of-the-logarithmic-derivative)
+- **BG-GRAV** · Under the full phase hypotheses in [§4](system/blaschke-gravity/PROOF.md#4-what-follows-for-newtonian-gravity), the segment has diameter zero for two through five bodies. From six on, the diameter together with the mass ratios computes their Turing jump. The survival approximants and the paper's integer box probabilities have asymptotically equal errors.
+- **BG-TRI** · For three positive normalized masses and a fixed positive scale, uniform phase gives an arcsine law for the squared radius and zero mass at infinity. This control describes no orbit. [§5](system/blaschke-gravity/PROOF.md#5-a-bounded-triangle-as-a-control)
+- **BG-FIN** · Any fixed finite list of continuous functions on the compactified radius admits two finitely supported probability laws with identical means and mass difference at infinity arbitrarily close to one. For detector prefixes the interpolation construction separates at the next index. No Newtonian realization assumed. [§6](system/blaschke-gravity/PROOF.md#6-what-finitely-many-measurements-miss)
+
 ### Further results
 
 These entries share the [exact checker](verification/verify_ene_shtukas.py) and [range statement](system/README.md#reproduce). “Draft” means a complete unchecked proof draft, with independent review and priority open. External definitions and preprint statements retain their own status. None of the arithmetic deductions assumes the existence claim in the ULAM paper.

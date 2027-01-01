@@ -9,6 +9,15 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Blaschke products and gravity, January 1, 2027
+
+The [Blaschke audit](system/blaschke-gravity/AUDIT.md) checks the radial
+cluster segment, the logarithmic derivative and the construction of laws
+with identical finite readings. It makes centering at launch explicit and
+records the exact preprint hypotheses for the conditional gravity result.
+The [verifier](system/blaschke-gravity/check_blaschke_gravity.py) separates
+rational certificates from numerical comparisons. No prime valuation is involved.
+
 ## Exceptional integer pairs, December 30, 2026
 
 The [RECTBOX-S audit](related-results/RectangularBoxExceptionsAudit.md)
