@@ -39,7 +39,7 @@ Two 25-bit strings have identical counts of every substring up to length 11. The
 
 - [Try the two strings and explore the NLP dataset](system/QUESTIONS.md)
 - [Ask a model to find the missing leg](system/README.md)
-- [When does a reading of 5/8 prove escape?](system/blaschke-gravity/README.md) Try seven pairs of questions about the difference between a reading and a limit.
+- [When does a reading of 5/8 prove escape?](system/blaschke-gravity/README.md) [Three models tried all seven pairs](system/blaschke-gravity/pilot/README.md). See which change of wording caused an error.
 - [Read the MathOverflow discussions behind the comparison](MATHOVERFLOW.md)
 
 <a id="status-language"></a>
@@ -47,7 +47,7 @@ Two 25-bit strings have identical counts of every substring up to length 11. The
 
 ## Research notes
 
-[Ravi Bajaj](https://github.com/rbajaj5) · AI-assisted research. The card and string calculations concern finite families of rational cycles. The separate Blaschke example uses complex analysis and a conditional application to Newtonian gravity. These checks say nothing about convergence of integer Collatz orbits. The prompts come with answer keys. We report no model scores.
+[Ravi Bajaj](https://github.com/rbajaj5) · AI-assisted research. The card and string calculations concern finite families of rational cycles. The separate Blaschke example uses complex analysis and a conditional application to Newtonian gravity. These checks say nothing about convergence of integer Collatz orbits. The prompts come with answer keys. The model scores cover only the Blaschke exercise.
 
 The project grew out of [supercongruence work](PROOF.md) by Ravi Bajaj and Alexander Burns on Peter Bala’s conjecture for Paul D. Hanna’s sequence A183068. The [word-counting method](COLLATZ.md#where-the-august-method-enters) came later.
 

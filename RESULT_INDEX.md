@@ -66,13 +66,15 @@ proof.
 
 [Overview](system/blaschke-gravity/README.md) · [Proof](system/blaschke-gravity/PROOF.md) · [Source audit](system/blaschke-gravity/AUDIT.md) · [Verifier and ranges](system/blaschke-gravity/AUDIT.md#reproduce-the-checks) · [NLP exercise](system/blaschke-gravity/NLP.md)
 
-Machine-audited drafts. These are structural follow-ons to the information-loss question. The phase derivative identity is standard. BG-GRAV is conditional on the cited preprint. No priority, peer review or prime-valuation claim. The seven prompt pairs have no model scores.
+Machine-audited drafts. These are structural follow-ons to the information-loss question. The phase derivative identity is standard. BG-GRAV is conditional on the cited preprint. No priority, peer review or prime-valuation claim. The [blind pilot](system/blaschke-gravity/pilot/README.md) evaluates the seven Blaschke pairs separately from the mathematical results.
 
 - **BG-RAD** · For every probability law on the compactified radius, the radial mean of the fixed dyadic Blaschke product has cluster segment $H+e[-c,c]$, where $e$ is the mass at infinity and $c>0$ is explicit. [§§1–2](system/blaschke-gravity/PROOF.md#2-the-exact-cluster-segment)
 - **BG-KERNEL** · The degree-normalized phase measures tend weakly to the point at angle zero. For every radius law the peak-normalized derivative means decrease to $e$. [§3](system/blaschke-gravity/PROOF.md#3-two-normalizations-of-the-logarithmic-derivative)
 - **BG-GRAV** · Under the full phase hypotheses in [§4](system/blaschke-gravity/PROOF.md#4-what-follows-for-newtonian-gravity), the segment has diameter zero for two through five bodies. From six on, the diameter together with the mass ratios computes their Turing jump. The survival approximants and the paper's integer box probabilities have asymptotically equal errors.
 - **BG-TRI** · For three positive normalized masses and a fixed positive scale, uniform phase gives an arcsine law for the squared radius and zero mass at infinity. This control describes no orbit. [§5](system/blaschke-gravity/PROOF.md#5-a-bounded-triangle-as-a-control)
 - **BG-FIN** · Any fixed finite list of continuous functions on the compactified radius admits two finitely supported probability laws with identical means and mass difference at infinity arbitrarily close to one. For detector prefixes the interpolation construction separates at the next index. No Newtonian realization assumed. [§6](system/blaschke-gravity/PROOF.md#6-what-finitely-many-measurements-miss)
+
+- **BG-NLP-1** · Three model configurations, one fresh conversation per prompt, January 1, 2027. The 42 answers gave 41 correct labels and 20 of 21 pairs with both labels correct. Two AI graders gave 19 pairs full credit on both justifications. [Protocol and limitations](system/blaschke-gravity/pilot/PROTOCOL.md) · [Scoring replay](system/blaschke-gravity/pilot/verify.py). Descriptive pilot only.
 
 ### Further results
 

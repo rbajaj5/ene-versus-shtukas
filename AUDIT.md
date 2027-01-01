@@ -9,6 +9,14 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Blaschke prompt pilot, January 1, 2027
+
+The [pilot](system/blaschke-gravity/pilot/README.md) preserves 42 first
+responses to 14 questions. Two AI reviewers graded the shuffled answers
+without model names. Both flagged a quantifier error and a false bound.
+The [replay](system/blaschke-gravity/pilot/verify.py) checks the stored
+labels, pair scores, grade totals and selected arithmetic examples.
+
 ## Blaschke products and gravity, January 1, 2027
 
 The [Blaschke audit](system/blaschke-gravity/AUDIT.md) checks the radial
