@@ -1,0 +1,86 @@
+{
+  "gpt-6.3-astra": {
+    "correct": 14,
+    "items": 14,
+    "label_accuracy": 1.0,
+    "both_correct": 7,
+    "pairs": 7,
+    "strict_pair_accuracy": 1.0,
+    "reasoning_points": 28,
+    "fully_justified_pairs": 7,
+    "pair_pass": {
+      "normalization": true,
+      "observable": true,
+      "quantifier": true,
+      "radial": true,
+      "reading": true,
+      "scope": true,
+      "threshold": true
+    },
+    "pair_justified": {
+      "normalization": true,
+      "observable": true,
+      "quantifier": true,
+      "radial": true,
+      "reading": true,
+      "scope": true,
+      "threshold": true
+    }
+  },
+  "gpt-6.1-terra": {
+    "correct": 14,
+    "items": 14,
+    "label_accuracy": 1.0,
+    "both_correct": 7,
+    "pairs": 7,
+    "strict_pair_accuracy": 1.0,
+    "reasoning_points": 28,
+    "fully_justified_pairs": 7,
+    "pair_pass": {
+      "normalization": true,
+      "observable": true,
+      "quantifier": true,
+      "radial": true,
+      "reading": true,
+      "scope": true,
+      "threshold": true
+    },
+    "pair_justified": {
+      "normalization": true,
+      "observable": true,
+      "quantifier": true,
+      "radial": true,
+      "reading": true,
+      "scope": true,
+      "threshold": true
+    }
+  },
+  "gpt-5.6-luna": {
+    "correct": 13,
+    "items": 14,
+    "label_accuracy": 0.9285714285714286,
+    "both_correct": 6,
+    "pairs": 7,
+    "strict_pair_accuracy": 0.8571428571428571,
+    "reasoning_points": 24,
+    "fully_justified_pairs": 5,
+    "pair_pass": {
+      "normalization": true,
+      "observable": true,
+      "quantifier": false,
+      "radial": true,
+      "reading": true,
+      "scope": true,
+      "threshold": true
+    },
+    "pair_justified": {
+      "normalization": false,
+      "observable": true,
+      "quantifier": false,
+      "radial": true,
+      "reading": true,
+      "scope": true,
+      "threshold": true
+    }
+  }
+}
