@@ -9,6 +9,15 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Rectangular box prompt pilot, January 1, 2027
+
+The [second pilot](system/box-pairs/README.md) tests the quotient and the
+difference on seven pairs. The [key](system/box-pairs/KEY.md) derives the
+longer jump formula and the two quantifier claims. Two AI reviewers saw all
+42 answers without model names. The [replay](system/box-pairs/verify.py)
+checks answer hashes, labels, pairs and rubric totals. Its arithmetic
+controls use integer counts for 168 single steps and 168 longer jumps.
+
 ## Blaschke prompt pilot, January 1, 2027
 
 The [pilot](system/blaschke-gravity/pilot/README.md) preserves 42 first

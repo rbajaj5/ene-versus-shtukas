@@ -62,6 +62,10 @@ proof.
 - [Five-block comparison](system/DYNAMICS.md) · For L14497 at (3, 5, 11, 9), the three aggregate values coincide on 24 positive and 120 negative classes. The logarithmic derivative at 3 recovers the numerator modulo 5 after removing the common divisor. Finite deduction and exhaustive [integer check](system/dynamics.py).
 - [Substring counts](system/QUESTIONS.md) · Two primitive period-25 words agree in all ordinary and cyclic substring histograms through length 11 and differ in denominator retention. A finite counterexample for these features. The questions are editorial examples with no model scores.
 
+### Quotient and difference in rectangular boxes
+
+- **RECTBOX-NLP-1** · [Seven paired questions](system/box-pairs/README.md) based on [RECTBOX-3](related-results/RectangularBoxesAt3.md), January 1, 2027. Three models gave 39 correct verdicts in 42 attempts, including two abstentions scored as misses. Both labels were correct in 18 of 21 trials. Both arguments received full credit in 15. [Worked solutions](system/box-pairs/KEY.md) · [Blind protocol](system/box-pairs/PROTOCOL.md) · [Responses](system/box-pairs/ANSWERS.md) · [Replay](system/box-pairs/verify.py). Descriptive pilot with AI grading.
+
 ### Blaschke products and finite information
 
 [Overview](system/blaschke-gravity/README.md) · [Proof](system/blaschke-gravity/PROOF.md) · [Source audit](system/blaschke-gravity/AUDIT.md) · [Verifier and ranges](system/blaschke-gravity/AUDIT.md#reproduce-the-checks) · [NLP exercise](system/blaschke-gravity/NLP.md)
