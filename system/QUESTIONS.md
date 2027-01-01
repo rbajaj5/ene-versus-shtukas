@@ -127,4 +127,6 @@ For the three-reading test, supply **only** the three value columns. The row ID,
 
 Run `python3 system/dynamics.py` from the repository root to verify the saved rows, the string pair and the question file structure. Add `--write` to regenerate the CSV. The questions and source interpretations require human review.
 
+For a separate test of quantifiers and limits, try the [seven Blaschke pairs](blaschke-gravity/NLP.md). They have their own prompts and scorer.
+
 [Continue to the MathOverflow reading guide](../MATHOVERFLOW.md)

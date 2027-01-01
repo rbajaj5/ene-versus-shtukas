@@ -119,6 +119,7 @@ This reads 1,610 for the normalized sequence and 1 for the swapped pair. The ful
 
 ## More examples
 
+- [The Blaschke detector](blaschke-gravity/README.md) gives the same first reading for two populations with different probabilities at infinity. [Seven prompt pairs](blaschke-gravity/NLP.md) test when a changed assumption changes the answer.
 - [Two boxes](ARITHMETIC.md#an-exact-mixed-valuation-at-three) behave alike when one count is cubed, then differently when we compare consecutive counts directly.
 - [Gaussian primes](../experiments/gaussian-prime-gram-zooms/LAGS.md#the-identity) show what extra information recovers a correlation after shifting one signal.
 - [The growth argument](GEOMETRY.md#why-a183068-has-no-fixed-trace-model) rules out recovering all the A183068 counts from powers of a single finite matrix in characteristic zero.
@@ -134,13 +135,20 @@ python3 system/dynamics.py
 python3 verification/related/verify_collatz_example.py
 ```
 
+For the separate [Blaschke proof and source audit](blaschke-gravity/AUDIT.md), run
+
+```sh
+python3 system/blaschke-gravity/check_blaschke_gravity.py
+python3 system/blaschke-gravity/probes.py --self-test
+```
+
 To check the wider mathematical comparison, leave assertions enabled and run
 
 ```sh
 python3 verification/run_comparison.py
 ```
 
-This runs the integrity and coverage checks, the original arithmetic controls, the [exact checker](../verification/verify_ene_shtukas.py), and the Gram factor tests using the standard library. Add `--tables` to check the saved numerical covariance tables with NumPy, SciPy and pandas. The tests read the stored observations. Rebuilding the clouds is [a separate experiment](../experiments/gaussian-prime-gram-zooms/LAGS.md#reproduction).
+This runs the integrity and coverage checks, the original arithmetic controls, the [exact checker](../verification/verify_ene_shtukas.py), the Blaschke checks, and the Gram factor tests using the standard library. Add `--tables` to check the saved numerical covariance tables with NumPy, SciPy and pandas. The tests read the stored observations. Rebuilding the clouds is [a separate experiment](../experiments/gaussian-prime-gram-zooms/LAGS.md#reproduction).
 
 <details>
 <summary>What do the five finite calculations cover?</summary>

@@ -6,6 +6,8 @@
 
 Follow a question across the notes, or search for a sequence number. Use the claim index to check the status of each argument. The [arithmetic chapter](ARITHMETIC.md) compares the two kinds of difference. The [eñe chapter](ENE.md) fixes the signs of the ghost coordinates. The [geometry chapter](GEOMETRY.md) explains what additional data a shtuka carries.
 
+The [Blaschke example](blaschke-gravity/README.md) asks how much a finite list of averages can tell us about probability at infinity.
+
 ## Traces and orbits
 
 ### What can an orbit count tell us?
