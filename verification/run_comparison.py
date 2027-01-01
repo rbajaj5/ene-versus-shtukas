@@ -30,6 +30,8 @@ def main():
     if not __debug__:
         parser.error("run with assertions enabled")
     jobs = [(ROOT, ROOT / "verification" / name) for name in CORE]
+    blaschke = ROOT / "system" / "blaschke-gravity"
+    jobs.extend((ROOT, blaschke / name) for name in ("check_blaschke_gravity.py", "probes.py"))
     jobs.extend((GRAM, GRAM / name) for name in ("ene_check.py", "test_lag_factors.py"))
     if args.tables:
         jobs.append((GRAM, GRAM / "check_lag_tables.py"))
